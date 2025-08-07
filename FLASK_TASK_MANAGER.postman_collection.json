@@ -1,0 +1,276 @@
+{
+	"info": {
+		"_postman_id": "ad4d25c3-b655-4c12-b81c-71bbbf12c122",
+		"name": "FLASK_TASK_MANAGER",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39294107"
+	},
+	"item": [
+		{
+			"name": "CREATE_TASK",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Task 4\",\n    \"description\": \"Task aux de prueba de api\",\n    \"assigned_to\": \"master\",\n    \"due_date\": \"2025-08-10\"\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://127.0.0.1:5000/tasks/ \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"title\": \"Primera tarea\",\n    \"description\": \"Probar API Flask\",\n    \"assigned_to\": \"andres\",\n    \"due_date\": \"2025-08-10\"\n  }'\n"
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_tasks",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5002/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5002",
+					"path": [
+						"tasks"
+					]
+				},
+				"description": "Generated from cURL: curl http://localhost:5000/tasks/\n"
+			},
+			"response": []
+		},
+		{
+			"name": "get_tasks_by_status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5002/tasks/status/pending",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"status",
+						"pending"
+					]
+				},
+				"description": "Generated from cURL: curl http://localhost:5000/tasks/status/pending\n"
+			},
+			"response": []
+		},
+		{
+			"name": "get_task_by_id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/6893970df982033896c0e34c",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"6893970df982033896c0e34c"
+					]
+				},
+				"description": "Generated from cURL: curl --location 'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123'\n"
+			},
+			"response": []
+		},
+		{
+			"name": "update_task",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Task inicial de prueba de api\",\n    \"description\": \"Descripción actualizada\",\n    \"status\": \"in_progress\",\n    \"assigned_to\": \"andres\",\n    \"due_date\": \"2025-08-15\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/6892e29fe30fa3b1e4d009e1",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"6892e29fe30fa3b1e4d009e1"
+					]
+				},
+				"description": "Generated from cURL: curl --location --request PUT 'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"title\": \"Task Actualizada\",\n    \"description\": \"Descripción actualizada\",\n    \"status\": \"in_progress\",\n    \"assigned_to\": \"andres\",\n    \"due_date\": \"2025-08-15\"\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "task_partial_update",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"completed\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/6892e29fe30fa3b1e4d009e1",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"6892e29fe30fa3b1e4d009e1"
+					]
+				},
+				"description": "Generated from cURL: curl --location --request PATCH 'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"status\": \"completed\"\n}'\n"
+			},
+			"response": []
+		},
+		{
+			"name": "delete_task",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/6892e483e30fa3b1e4d009e4",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"6892e483e30fa3b1e4d009e4"
+					]
+				},
+				"description": "Generated from cURL: curl --location --request DELETE 'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123'\n"
+			},
+			"response": []
+		},
+		{
+			"name": "programm_asyn_task",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"delay\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/68939714f982033896c0e34d/scheduled",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"68939714f982033896c0e34d",
+						"scheduled"
+					]
+				},
+				"description": "Generated from cURL: curl --location --request POST 'http://127.0.0.1:5002/tasks/<TASK_ID>/schedule'\n"
+			},
+			"response": []
+		},
+		{
+			"name": "reporte segundo plano",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:5002/tasks/schedule-report",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5002",
+					"path": [
+						"tasks",
+						"schedule-report"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://127.0.0.1:5002/tasks/schedule-report \\\n  -H \"Content-Type: application/json\"\n"
+			},
+			"response": []
+		}
+	]
+}

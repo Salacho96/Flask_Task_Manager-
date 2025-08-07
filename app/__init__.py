@@ -6,9 +6,14 @@ from dotenv import load_dotenv
 load_dotenv()
 mongo = PyMongo()
 
-def create_app():
+def create_app(config_class='app.config.Config'):
     app = Flask(__name__)
-    app.config.from_object(Config)
+
+    if config_class:
+        app.config.from_object(config_class)
+    else:
+        from .config import Config
+        app.config.from_object(Config)
 
     mongo.init_app(app)
 

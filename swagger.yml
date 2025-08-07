@@ -1,0 +1,205 @@
+openapi: 3.0.0
+info:
+  title: FLASK_TASK_MANAGER
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:5002
+  - url: http://localhost:5002
+paths:
+  /tasks:
+    post:
+      tags:
+        - default
+      summary: CREATE_TASK
+      description: |
+        Generated from cURL: curl -X POST http://127.0.0.1:5000/tasks/ \
+          -H "Content-Type: application/json" \
+          -d '{
+            "title": "Primera tarea",
+            "description": "Probar API Flask",
+            "assigned_to": "andres",
+            "due_date": "2025-08-10"
+          }'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                title: Task 4
+                description: Task aux de prueba de api
+                assigned_to: master
+                due_date: '2025-08-10'
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - default
+      summary: get_all_tasks
+      description: |
+        Generated from cURL: curl http://localhost:5000/tasks/
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/status/pending:
+    get:
+      tags:
+        - default
+      summary: get_tasks_by_status
+      description: |
+        Generated from cURL: curl http://localhost:5000/tasks/status/pending
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/6893970df982033896c0e34c:
+    get:
+      tags:
+        - default
+      summary: get_task_by_id
+      description: >
+        Generated from cURL: curl --location
+        'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/6892e29fe30fa3b1e4d009e1:
+    put:
+      tags:
+        - default
+      summary: update_task
+      description: >-
+        Generated from cURL: curl --location --request PUT
+        'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123' \
+
+        --header 'Content-Type: application/json' \
+
+        --data '{
+            "title": "Task Actualizada",
+            "description": "Descripción actualizada",
+            "status": "in_progress",
+            "assigned_to": "andres",
+            "due_date": "2025-08-15"
+        }'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                title: Task inicial de prueba de api
+                description: Descripción actualizada
+                status: in_progress
+                assigned_to: andres
+                due_date: '2025-08-15'
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    patch:
+      tags:
+        - default
+      summary: task_partial_update
+      description: >
+        Generated from cURL: curl --location --request PATCH
+        'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123' \
+
+        --header 'Content-Type: application/json' \
+
+        --data '{
+            "status": "completed"
+        }'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                status: completed
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/6892e483e30fa3b1e4d009e4:
+    delete:
+      tags:
+        - default
+      summary: delete_task
+      description: >
+        Generated from cURL: curl --location --request DELETE
+        'http://127.0.0.1:5002/tasks/66b1f8d8c7f0f0f8b0f3a123'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/68939714f982033896c0e34d/scheduled:
+    post:
+      tags:
+        - default
+      summary: programm_asyn_task
+      description: >
+        Generated from cURL: curl --location --request POST
+        'http://127.0.0.1:5002/tasks/<TASK_ID>/schedule'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                delay: 10
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /tasks/schedule-report:
+    post:
+      tags:
+        - default
+      summary: reporte segundo plano
+      description: >
+        Generated from cURL: curl -X POST
+        http://127.0.0.1:5002/tasks/schedule-report \
+          -H "Content-Type: application/json"
+      requestBody:
+        content: {}
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
