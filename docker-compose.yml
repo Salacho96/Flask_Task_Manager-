@@ -3,6 +3,7 @@ version: "3.9"
 services:
   web:
     build: .
+    container_name: flask-tasks-api-web
     ports:
       - "5002:5000"
     env_file:
@@ -10,25 +11,38 @@ services:
     volumes:
       - .:/app
     depends_on:
-      - mongo
-      - rabbitmq
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_started
 
   mongo:
     image: mongo:6.0
+    container_name: mongo
     ports:
       - "27017:27017"
 
   rabbitmq:
     image: rabbitmq:3-management
+    container_name: rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   celery:
     build: .
+    container_name: flask-tasks-api-celery
     command: celery -A app.services.task_scheduler.celery worker --loglevel=info
     env_file:
       - .env
     depends_on:
-      - web
-      - rabbitmq
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+

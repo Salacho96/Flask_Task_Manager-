@@ -1,14 +1,15 @@
 from flask import Blueprint, request, jsonify
 from bson import ObjectId
 from app import mongo
-from app.models import task_to_json
+from app.models.models import task_to_json
 from app.validators.task_schema import TaskSchema
-from app.services.task_scheduler import schedule_task
+from app.services.task_scheduler import schedule_task, send_due_date_notification, process_report
+
 
 tasks_bp = Blueprint("tasks", __name__)
 task_schema = TaskSchema()
 
-@tasks_bp.route("/", methods=["POST"])
+@tasks_bp.route("", methods=["POST"])
 def create_task():
     data = request.get_json()
     errors = task_schema.validate(data)
@@ -21,7 +22,7 @@ def create_task():
     task = mongo.db.tasks.find_one({"_id": result.inserted_id})
     return jsonify(task_to_json(task)), 201
 
-@tasks_bp.route("/", methods=["GET"])
+@tasks_bp.route("", methods=["GET"])
 def get_tasks():
     tasks = mongo.db.tasks.find()
     return jsonify([task_to_json(task) for task in tasks])
@@ -65,11 +66,20 @@ def get_tasks_by_status(status):
     tasks = mongo.db.tasks.find({"status": status})
     return jsonify([task_to_json(task) for task in tasks])
 
-@tasks_bp.route("/<id>/schedule", methods=["POST"])
-def schedule_task_endpoint(id):
-    task = mongo.db.tasks.find_one({"_id": ObjectId(id)})
-    if not task:
-        return jsonify({"error": "Task not found"}), 404
+@tasks_bp.route("/<id>/scheduled", methods=["POST"])
+def schedule_task_endpoint_int(id):
+    data = request.json
+    delay_seconds = data.get("delay", 10)
+    task_id = ObjectId(id)
 
-    schedule_task.delay(id)
-    return jsonify({"message": "Task scheduled"})
+    send_due_date_notification.apply_async(args=[str(task_id)], countdown=delay_seconds)
+
+    return jsonify({"message": f"Task scheduled for ID {id} in {delay_seconds} seconds"}), 200
+
+
+@tasks_bp.route("/schedule-report", methods=["POST"])
+def schedule_report():
+    process_report.delay()
+    return jsonify({"message": "Reporte programado en segundo plano"}), 200
+
+
