@@ -31,3 +31,5 @@ Please FORK the postman Collection from the todor Workspace into your personal W
 # UNIT TESTS
 To run unit tests execute the following command when in flask-tasks-api directory
 PYTHONPATH=. pytest -v
+To look up the coverage of the tests please execute
+PYTHONPATH=. pytest --cov=app app/tests/ --cov-report=term-missing
