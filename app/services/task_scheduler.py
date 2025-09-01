@@ -25,7 +25,7 @@ def schedule_task(task_id):
         else:
             print(f"Task with id {task_id} not found")
 
-@shared_task
+@shared_task##reconocida por Celery como una tarea asíncrona
 def send_due_date_notification(task_id):
     client = MongoClient("mongodb://mongo:27017/flask_tasks")
     db = client.flask_tasks

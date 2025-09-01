@@ -22,8 +22,8 @@ def test_create_task(client):
     }
 
     inserted_id = ObjectId()
-    mock_insert_result = MagicMock()
-    mock_insert_result.inserted_id = inserted_id
+    mock_insert_result = MagicMock() ##simula el ID que MongoDB asignaría
+    mock_insert_result.inserted_id = inserted_id ##simular el resultado de insert_one() 
 
     mock_task = {**mock_data, "_id": inserted_id}
 
@@ -31,7 +31,7 @@ def test_create_task(client):
         mock_mongo.db.tasks.insert_one.return_value = mock_insert_result
         mock_mongo.db.tasks.find_one.return_value = mock_task
 
-        response = client.post("/tasks", json=mock_data)
+        response = client.post("/tasks", json=mock_data)##simula peticion post con mockdata
         data = response.get_json()
 
         assert response.status_code == 201

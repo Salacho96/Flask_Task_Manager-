@@ -79,7 +79,7 @@ def schedule_task_endpoint_int(id):
 
 @tasks_bp.route("/schedule-report", methods=["POST"])
 def schedule_report():
-    process_report.delay()
+    process_report.delay()##broker
     return jsonify({"message": "Reporte programado en segundo plano"}), 200
 
 
